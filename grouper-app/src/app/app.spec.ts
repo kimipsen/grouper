@@ -25,6 +25,7 @@ class MockI18nService {
       'app.homeLinkLabel': 'Grouper, front page',
       'app.languageLabel': 'Choose language',
       'app.sourceCode': 'Source code on GitHub',
+      'app.privacyLink': 'Data storage and privacy',
     };
     return labels[key] ?? key;
   }
@@ -51,6 +52,7 @@ describe('App', () => {
         provideRouter([
           { path: 'sessions', component: BlankPage },
           { path: 'session/:id', component: BlankPage },
+          { path: 'privacy', component: BlankPage },
         ]),
       ],
     }).compileComponents();
@@ -133,6 +135,27 @@ describe('App', () => {
     expect(link?.textContent?.trim()).toBe('Source code on GitHub');
     expect(link?.getAttribute('href')).toBe('https://github.com/kimipsen/grouper');
     expect(link?.getAttribute('target')).toBeNull();
+  });
+
+  it('links to the privacy page from the footer', async () => {
+    const { root } = await render('/sessions');
+    const link = root.querySelector<HTMLAnchorElement>('footer .footer .inline-list a.app-privacy-link');
+
+    expect(link?.textContent?.trim()).toBe('Data storage and privacy');
+    expect(link?.getAttribute('href')).toBe('/privacy');
+    expect(link?.getAttribute('aria-current')).toBeNull();
+  });
+
+  it('marks the privacy link as the current page on /privacy', async () => {
+    const { root } = await render('/privacy');
+
+    expect(root.querySelector('footer .footer a.app-privacy-link')?.getAttribute('aria-current')).toBe('page');
+  });
+
+  it('keeps ?lang= on the current path in the language links on /privacy', async () => {
+    const { root } = await render('/privacy');
+
+    expect(languageLinks(root).map((link) => link.getAttribute('href'))).toEqual(['/privacy?lang=en', '/privacy?lang=da']);
   });
 
   it('links a release version to its GitHub release', async () => {
