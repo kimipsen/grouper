@@ -297,9 +297,9 @@ describe('GroupsResultCard', () => {
       const view = TestBed.inject(DOCUMENT).defaultView as Window;
       const original = view.print;
       if (typeof original !== 'function') {
-        (view as { print: () => void }).print = () => {};
+        (view as { print: () => void }).print = () => undefined;
       }
-      const spy = vi.spyOn(view, 'print').mockImplementation(() => {});
+      const spy = vi.spyOn(view, 'print').mockImplementation(() => undefined);
 
       fixture.nativeElement.querySelector('.print-button').click();
 
