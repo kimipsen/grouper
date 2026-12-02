@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { DOCUMENT, Injectable, signal, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { STORAGE_KEYS } from '../storage-keys';
 
 export type LocaleCode = 'en' | 'da';
 
@@ -15,7 +16,7 @@ export class I18nService {
   private readonly http = inject(HttpClient);
   private readonly document = inject(DOCUMENT);
 
-  private static readonly STORAGE_KEY = 'grouper.locale';
+  private static readonly STORAGE_KEY = STORAGE_KEYS.locale;
 
   private readonly supportedLocales: LocaleCode[] = ['en', 'da'];
   private readonly dateLocaleMap: Record<LocaleCode, string> = {
