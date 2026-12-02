@@ -14,6 +14,7 @@ class MockI18nService {
       'app.languageLabel': 'Choose language',
       'app.homeLinkLabel': 'Grouper, front page',
       'app.skipToContent': 'Skip to main content',
+      'app.privacyLink': 'Data storage and privacy',
       'app.languages.en': 'English',
       'app.languages.da': 'Dansk',
     };

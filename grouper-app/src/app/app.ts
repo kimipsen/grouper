@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
-import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { I18nService } from './core/services/i18n.service';
@@ -15,7 +15,7 @@ const RELEASE_TAG = /^v\d+\.\d+\.\d+$/;
   selector: 'app-root',
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, RouterOutlet, TranslatePipe, ToastContainer, ConfirmModal]
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, TranslatePipe, ToastContainer, ConfirmModal]
 })
 export class App {
   readonly i18nService = inject(I18nService);

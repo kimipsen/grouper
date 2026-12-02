@@ -8,9 +8,10 @@ import {
   SessionDTO,
 } from '../../models/session.model';
 import { WeightedGroupingMode } from '../../models/group.model';
+import { STORAGE_KEYS } from '../storage-keys';
 
-const SESSIONS_STORAGE_KEY = 'grouper_sessions';
-const CURRENT_SESSION_ID_KEY = 'grouper_current_session_id';
+const SESSIONS_STORAGE_KEY = STORAGE_KEYS.sessions;
+const CURRENT_SESSION_ID_KEY = STORAGE_KEYS.currentSessionId;
 const MAX_EXPORTED_GROUPING_HISTORY = 5;
 
 @Injectable({
