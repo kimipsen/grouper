@@ -9,7 +9,8 @@
     },
     "homeLinkLabel": "Grouper, forside",
     "version": "Version {{version}}",
-    "sourceCode": "Kildekode på GitHub"
+    "sourceCode": "Kildekode på GitHub",
+    "privacyLink": "Datalagring og privatliv"
   },
   "notifications": {
     "success": "Succes:",
@@ -187,6 +188,29 @@
       "partialGroupMany": "En gruppe vil have {{remainder}} personer i stedet for {{groupSize}}",
       "singleGenderTooSmallOne": "Én person af samme køn kan ikke udfylde en gruppe på {{groupSize}} og placeres i en mindre gruppe.",
       "singleGenderTooSmallMany": "{{count}} personer af samme køn kan ikke udfylde en gruppe på {{groupSize}} og placeres i en mindre gruppe."
+    }
+  },
+  "privacy": {
+    "title": "Datalagring og privatliv",
+    "intro": "Grouper gemmer dine data i din egen browser.",
+    "stored": {
+      "heading": "Hvad der gemmes",
+      "intro": "Grouper gemmer følgende i din browsers localStorage:",
+      "locale": "det sprog, du har valgt.",
+      "sessions": "dine gemte sessioner med deres personer, grupper og resultater.",
+      "currentSession": "hvilken session der er åben."
+    },
+    "device": {
+      "heading": "Det bliver på din enhed",
+      "body": "Intet sendes til en server. Dine data deles ikke mellem browsere eller enheder."
+    },
+    "noTracking": {
+      "heading": "Ingen cookies eller sporing",
+      "body": "Grouper sætter ingen cookies og bruger ingen analyse- eller tredjepartssporing, så der er ikke brug for et cookiesamtykke-banner."
+    },
+    "remove": {
+      "heading": "Sådan fjerner du dine data",
+      "body": "Slet sessioner i Grouper, eller ryd websitets data i din browser. Du kan eksportere dine sessioner som backup og importere dem i en anden browser."
     }
   }
 }

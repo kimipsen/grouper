@@ -9,7 +9,8 @@
     },
     "homeLinkLabel": "Grouper, front page",
     "version": "Version {{version}}",
-    "sourceCode": "Source code on GitHub"
+    "sourceCode": "Source code on GitHub",
+    "privacyLink": "Data storage and privacy"
   },
   "notifications": {
     "success": "Success:",
@@ -187,6 +188,29 @@
       "partialGroupMany": "One group will have {{remainder}} people instead of {{groupSize}}",
       "singleGenderTooSmallOne": "One person of the same gender cannot fill a group of {{groupSize}} and will be placed in a smaller group.",
       "singleGenderTooSmallMany": "{{count}} people of the same gender cannot fill a group of {{groupSize}} and will be placed in a smaller group."
+    }
+  },
+  "privacy": {
+    "title": "Data storage and privacy",
+    "intro": "Grouper keeps your data in your own browser.",
+    "stored": {
+      "heading": "What is stored",
+      "intro": "Grouper saves the following in your browser's localStorage:",
+      "locale": "the language you have chosen.",
+      "sessions": "your saved sessions, with their people, groups and results.",
+      "currentSession": "which session is open."
+    },
+    "device": {
+      "heading": "It stays on your device",
+      "body": "Nothing is sent to a server. Your data is not shared between browsers or devices."
+    },
+    "noTracking": {
+      "heading": "No cookies or tracking",
+      "body": "Grouper sets no cookies and uses no analytics or third-party trackers, so no cookie consent banner is needed."
+    },
+    "remove": {
+      "heading": "How to remove your data",
+      "body": "Delete sessions in Grouper, or clear the site's data in your browser. You can export your sessions to back them up and import them in another browser."
     }
   }
 }
