@@ -1,0 +1,80 @@
+name: Dependabot Lockfile Fix
+
+# Dependabot's npm sometimes writes a package-lock.json that omits nested
+# optional packages (e.g. @emnapi/* under vite and @rolldown/binding-wasm32-wasi),
+# which makes `npm ci` fail in the build. This regenerates the lockfile with the
+# same Node/npm as CI and pushes it back to the Dependabot branch.
+#
+# The push uses DEPENDABOT_LOCKFILE_TOKEN (a Dependabot secret: a fine-grained
+# PAT with Contents read/write on this repo). A push made with GITHUB_TOKEN
+# would not trigger the build on the fixed commit.
+
+on:
+  pull_request:
+    paths:
+      - 'grouper-app/package.json'
+      - 'grouper-app/package-lock.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependabot-lockfile-fix-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  fix-lockfile:
+    # Only Dependabot's own pushes. Our push is made as the token owner, so it
+    # does not retrigger this job.
+    if: >-
+      github.actor == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: grouper-app
+
+    steps:
+      - name: Check out PR branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          token: ${{ secrets.DEPENDABOT_LOCKFILE_TOKEN }}
+
+      # Keep in step with angular-production-build.yml.
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: Check whether npm ci accepts the lockfile
+        id: check
+        run: |
+          if npm ci --ignore-scripts --dry-run --no-audit --no-fund; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Regenerate lockfile
+        if: steps.check.outputs.stale == 'true'
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --dry-run --no-audit --no-fund
+
+      - name: Commit and push lockfile
+        if: steps.check.outputs.stale == 'true'
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "npm ci failed but npm install changed nothing; leaving it for a human."
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add package-lock.json
+          git commit -m 'chore: refresh package-lock.json' \
+            -m 'Regenerated with npm install so npm ci accepts it.'
+          git push origin "HEAD:${HEAD_REF}"
